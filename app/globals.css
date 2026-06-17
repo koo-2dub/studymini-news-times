@@ -26,7 +26,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 
 .page-shell { width: min(100%, 1280px); margin: 0 auto; padding: 28px 24px 64px; }
-.masthead { border-bottom: 4px double var(--ink); padding-bottom: 18px; display: flex; justify-content: space-between; gap: 24px; align-items: end; }
+.masthead { border-bottom: 4px double var(--ink); padding-bottom: 18px; display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; }
 .logo { font-family: Georgia, 'Times New Roman', Times, serif; font-size: clamp(38px, 5vw, 68px); font-weight: 900; letter-spacing: -.055em; line-height: .9; }
 .sublogo { margin-top: 10px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .35em; }
 .mast-note { max-width: 330px; color: var(--muted); line-height: 1.65; text-align: right; }

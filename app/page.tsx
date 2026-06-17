@@ -2,12 +2,23 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-const sections = [
-  { title: "Europe", deck: "유럽 산업, 정치, 문화 뉴스를 읽는 언어", items: [["german", "독일어"], ["french", "프랑스어"], ["italian", "이탈리아어"], ["portuguese", "포르투갈어"], ["spanish", "스페인어"]] },
-  { title: "Asia", deck: "아시아 주요 이슈와 생활권을 이해하는 언어", items: [["japanese", "일본어"], ["chinese", "중국어"], ["vietnamese", "베트남어"], ["indonesian", "인도네시아어"], ["arabic", "아랍어"]] },
-  { title: "Global", deck: "국제 뉴스의 공용어와 확장 언어", items: [["english", "영어"], ["russian", "러시아어"]] },
-] as const;
-const allLanguages = sections.flatMap((section) => section.items);
+type Language = {
+  code: string;
+  label: string;
+};
+
+type LanguageSection = {
+  title: string;
+  deck: string;
+  items: Language[];
+};
+
+const sections: LanguageSection[] = [
+  { title: "Europe", deck: "유럽 산업, 정치, 문화 뉴스를 읽는 언어", items: [{ code: "german", label: "독일어" }, { code: "french", label: "프랑스어" }, { code: "italian", label: "이탈리아어" }, { code: "portuguese", label: "포르투갈어" }, { code: "spanish", label: "스페인어" }] },
+  { title: "Asia", deck: "아시아 주요 이슈와 생활권을 이해하는 언어", items: [{ code: "japanese", label: "일본어" }, { code: "chinese", label: "중국어" }, { code: "vietnamese", label: "베트남어" }, { code: "indonesian", label: "인도네시아어" }, { code: "arabic", label: "아랍어" }] },
+  { title: "Global", deck: "국제 뉴스의 공용어와 확장 언어", items: [{ code: "english", label: "영어" }, { code: "russian", label: "러시아어" }] },
+];
+const allLanguages: Language[] = sections.flatMap((section) => section.items);
 const features = [
   ["뉴스를 읽는다", "세계의 주요 이슈를 쉬운 외국어 기사로 먼저 읽습니다. 문장은 짧게, 맥락은 깊게 다룹니다."],
   ["표현을 배운다", "단어 암기가 아니라 기사에서 반복되는 핵심 표현과 문장 구조를 익힙니다."],
@@ -17,7 +28,7 @@ const plans = [["주 2회", "화 · 목", "예상 가격 12,900원", "처음 시
 
 export default function Home() {
   const [selected, setSelected] = useState("");
-  const selectedLabel = useMemo(() => allLanguages.find(([key]) => key === selected)?.[1], [selected]);
+  const selectedLabel = useMemo(() => allLanguages.find((language) => language.code === selected)?.label, [selected]);
   return <main className="page-shell">
     <header className="masthead">
       <div><div className="logo">Mini News Times</div><div className="sublogo">미니 뉴스 학습지</div></div>
@@ -40,7 +51,7 @@ export default function Home() {
     <section className="section" id="languages">
       <div className="section-grid">
         <div><p className="kicker">Choose Your Edition</p><h2 className="section-title">내 언어가 있는<br/>신문 섹션</h2><p className="section-desc">관심 언어를 선택하면 해당 언어의 A1 샘플 에디션으로 이동할 수 있습니다. 섹션을 고르듯 정돈된 언어 목록에서 첫 에디션을 선택하세요.</p></div>
-        <div className="language-board">{sections.map((section) => <section className="lang-section" key={section.title}><div className="lang-head"><h3>{section.title}</h3><p>{section.deck}</p></div><div className="lang-list">{section.items.map(([key, label]) => <button className={`lang-chip ${selected === key ? "selected" : ""}`} key={key} onClick={() => setSelected(key)}><span><span className="lang-name">{label}</span><span className="lang-key"> {key}</span></span><span className="dot" /></button>)}</div></section>)}</div>
+        <div className="language-board">{sections.map((section) => <section className="lang-section" key={section.title}><div className="lang-head"><h3>{section.title}</h3><p>{section.deck}</p></div><div className="lang-list">{section.items.map((language) => <button className={`lang-chip ${selected === language.code ? "selected" : ""}`} key={language.code} onClick={() => setSelected(language.code)}><span><span className="lang-name">{language.label}</span><span className="lang-key"> {language.code}</span></span><span className="dot" /></button>)}</div></section>)}</div>
       </div>
     </section>
 
