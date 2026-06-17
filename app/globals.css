@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+:root { --paper:#f5efe2; --ink:#11100e; --muted:#5f5a52; --line:#cfc4b2; --orange:#f26b21; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family: Arial, Helvetica, sans-serif; }
+.serif { font-family: Georgia, 'Times New Roman', Times, serif; }
+.paper { background-image: linear-gradient(rgba(17,16,14,.035) 1px, transparent 1px); background-size: 100% 28px; }
